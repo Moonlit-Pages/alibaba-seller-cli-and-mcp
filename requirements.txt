@@ -1,0 +1,5 @@
+# Runtime extras for Phase C deterministic rendering and glyph coverage.
+# The deployment's Python 3.14 interpreter already has these installed.
+pydantic>=2.8,<3
+fonttools>=4.0
+Pillow>=10.1

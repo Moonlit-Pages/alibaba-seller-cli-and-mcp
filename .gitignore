@@ -1,0 +1,7 @@
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+out/
+# Gateway result files can contain live-account responses.
+accio/gateway-server/runs/

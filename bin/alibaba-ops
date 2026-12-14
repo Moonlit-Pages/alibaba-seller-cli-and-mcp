@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Domain-oriented JSON CLI for seller operations."""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from seller_ops.domains import DOMAINS
+from seller_ops.service import call
+
+
+def parser():
+    """Build CLI help and commands from the shared domain tables."""
+    root = argparse.ArgumentParser(prog="alibaba-ops")
+    root.add_argument("--company")
+    areas = root.add_subparsers(dest="domain", required=True, title="areas")
+    app = areas.add_parser("app", help="只读本地操作屏幕")
+    app_commands = app.add_subparsers(dest="app_command", required=True)
+    serve = app_commands.add_parser("serve", help="启动本地操作屏幕")
+    serve.add_argument("--port", type=int, default=8765)
+    descriptions = {"setup":"设置：账户连接、材料、价目表、阶段状态", "flow":"流程：销售政策/步骤/预览", "sales":"销售：询价、回复、进度状态", "deal":"交易：草稿订单/报价", "notify":"通知：模拟频道/通知记录", "ads":"广告：查看导出的报告", "cert":"认证：官方集成状态", "report":"报告：运营绩效摘要", "listing":"产品：OpenAPI 连接·物流·验证·上传"}
+    for domain, tools in DOMAINS.items():
+        area = areas.add_parser(domain, help=descriptions[domain], description=descriptions[domain])
+        commands = area.add_subparsers(dest="command", required=True)
+        groups = {}
+        for spec in tools:
+            if domain == "sales" and spec["name"] == "doc_send":
+                command = commands.add_parser("doc-send", help=spec["description"])
+                command.set_defaults(spec=spec)
+                command.add_argument("--input", default="{}")
+                continue
+            parts = spec["name"].split("_", 1)
+            if len(parts) == 2 and any(
+                item["name"].startswith(parts[0] + "_") for item in tools
+            ):
+                parent = groups.get(parts[0])
+                if parent is None:
+                    group = commands.add_parser(parts[0])
+                    parent = group.add_subparsers(dest="subcommand", required=True)
+                    groups[parts[0]] = parent
+                command = parent.add_parser(parts[1], help=spec["description"])
+            else:
+                command = commands.add_parser(spec["name"], help=spec["description"])
+            command.set_defaults(spec=spec)
+            command.add_argument("--input", default="{}")
+    return root
+
+
+def main():
+    """Parse a domain command, execute it, and print one JSON result."""
+    cli = parser()
+    namespace, unknown = cli.parse_known_args()
+    if namespace.domain == "app":
+        if unknown:
+            cli.error("unrecognized arguments: " + " ".join(unknown))
+        from seller_ops.app.server import serve
+        return serve(namespace.port)
+    if not namespace.company:
+        cli.error("--company is required")
+    try:
+        arguments = json.loads(namespace.input)
+    except ValueError as error:
+        print(
+            json.dumps(
+                {
+                    "ok": False,
+                    "error": {
+                        "code": "invalid_json",
+                        "message": str(error),
+                        "retryable": False,
+                    },
+                }
+            )
+        )
+        return 2
+    index = 0
+    while index < len(unknown):
+        if unknown[index].startswith("--") and index + 1 < len(unknown):
+            key = unknown[index][2:].replace("-", "_")
+            value = unknown[index + 1]
+            try:
+                value = json.loads(value)
+            except ValueError:
+                pass
+            arguments[key] = value
+            index += 2
+        else:
+            cli.error("unrecognized argument: " + unknown[index])
+    arguments["company_id"] = namespace.company
+    output = call(
+        namespace.spec["service"],
+        arguments,
+        {
+            "tool_name": namespace.domain + "_" + namespace.spec["name"],
+            "area": namespace.domain,
+            "access": "read" if namespace.spec["readOnly"] else "write",
+        },
+    )
+    print(json.dumps(output, ensure_ascii=False))
+    return 0 if output["ok"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

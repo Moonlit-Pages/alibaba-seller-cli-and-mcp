@@ -1,0 +1,31 @@
+{
+  "name": "alibaba-seller-cli",
+  "version": "0.4.0",
+  "description": "Alibaba.com seller operations CLI and MCP: inquiries, ads, analytics, schema-driven draft listing, deterministic listing rendering, and a local dashboard",
+  "license": "MIT",
+  "homepage": "https://github.com/Moonlit-Pages/alibaba-seller-cli-and-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Moonlit-Pages/alibaba-seller-cli-and-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Moonlit-Pages/alibaba-seller-cli-and-mcp/issues"
+  },
+  "type": "module",
+  "private": true,
+  "bin": {
+    "alibaba-inquiry": "bin/alibaba-inquiry.mjs",
+    "alibaba-data": "bin/alibaba-data.mjs",
+    "alibaba-seller": "bin/alibaba-seller.mjs",
+    "alibaba-accio": "bin/alibaba-accio.mjs",
+    "alibaba-ads": "bin/alibaba-ads.mjs",
+    "alibaba-manage": "bin/alibaba-manage.mjs",
+    "alibaba-readonly-mcp": "bin/alibaba-readonly-mcp.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node scripts/test.mjs"
+  }
+}

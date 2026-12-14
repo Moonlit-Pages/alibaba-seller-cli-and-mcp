@@ -1,0 +1,12 @@
+{
+  "response_object": {
+    "data": {
+      "title": "Exact title",
+      "category_id": "10",
+      "images": [
+        {"url": "photobank://1", "file_id": "1"},
+        {"url": "photobank://2", "file_id": "2"}
+      ]
+    }
+  }
+}

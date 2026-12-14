@@ -1,0 +1,18 @@
+{
+  "description": "第一次回复：此产品信息+名片+产品卡（+产品PDF如有）。垃圾邮件排除",
+  "when": {
+    "spam": false,
+    "viewedProduct": "any",
+    "country": [],
+    "notCountry": [],
+    "buyerLevel": [],
+    "firstInquiry": null
+  },
+  "steps": [
+    { "do": "check" },
+    { "do": "reply", "text": "Hello,\nThank you for your interest in {product_title}.\nCould you tell us the quantity you need and your destination country? We will send you the details right away.\nBest regards" },
+    { "do": "card" },
+    { "do": "product", "productId": "{product_id}" },
+    { "do": "file", "path": "catalogs/{product_id}.pdf" }
+  ]
+}

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>Seller Ops |卖家运营</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="bridge.js"></script>
+</head>
+<body>
+  <!-- Lucide 1.16.0, see LICENSE.lucide. Inline symbols also work on file://. -->
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-messages-square" viewBox="0 0 24 24"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+    <symbol id="i-chart-no-axes-combined" viewBox="0 0 24 24"><path d="M12 16v5"/><path d="M16 14.639V21"/><path d="M20 10.656V21"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18.463V21"/><path d="M8 14.656V21"/></symbol>
+    <symbol id="i-settings-2" viewBox="0 0 24 24"><path d="M14 17H5"/><path d="M19 7h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></symbol>
+    <symbol id="i-key-round" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-circle-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></symbol>
+    <symbol id="i-chevrons-up-down" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></symbol>
+    <symbol id="i-users-round" viewBox="0 0 24 24"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
+  </svg>
+  <aside>
+    <button id="menu" title="菜单" aria-label="菜单" aria-controls="navigation" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <div class="brand"><svg aria-hidden="true"><use href="#i-package"/></svg>Seller Ops</div>
+    <label class="merchant">
+      <select id="seller" aria-label="卖家转化">
+        <option value="studio">工作室A</option>
+        <option value="market">市场 B</option>
+      </select>
+      <svg aria-hidden="true"><use href="#i-chevrons-up-down"/></svg>
+    </label>
+    <nav id="navigation" aria-label="卖家运营">
+      <a href="#chat" aria-current="page"><svg aria-hidden="true"><use href="#i-messages-square"/></svg>Chat</a>
+      <a href="#ops-data"><svg aria-hidden="true"><use href="#i-chart-no-axes-combined"/></svg>Ops Data</a>
+      <a href="#buyer-list"><svg aria-hidden="true"><use href="#i-users-round"/></svg>Buyer List</a>
+      <a href="#message-node"><svg aria-hidden="true"><use href="#i-inbox"/></svg>Message Node</a>
+      <a href="#product-data"><svg aria-hidden="true"><use href="#i-package"/></svg>Product Data</a>
+      <a href="#ads-data"><svg aria-hidden="true"><use href="#i-megaphone"/></svg>Ads Data</a>
+      <a href="#settings"><svg aria-hidden="true"><use href="#i-settings-2"/></svg>Settings</a>
+    </nav>
+    <small><svg aria-hidden="true"><use href="#i-shield-check"/></svg>离线演示</small>
+  </aside>
+  <main>
+    <header>
+      <h1 tabindex="-1">Chat</h1>
+      <span id="status">Alibaba未连接</span>
+      <button id="reset" title="新对话" aria-label="新对话"><svg aria-hidden="true"><use href="#i-circle-plus"/></svg></button>
+    </header>
+    <div class="collection">
+      <span id="collectionState" role="status"></span>
+      <button id="collect">完整的模拟集合</button>
+    </div>
+    <section id="chat" aria-label="操作聊天">
+      <div id="intro">
+        <svg aria-hidden="true"><use href="#i-sparkles"/></svg>
+        <h2>我们首先应该看什么？</h2>
+        <p id="context"></p>
+      </div>
+      <div id="history" role="log" aria-label="对话历史"></div>
+      <div class="composer">
+        <p id="applied" role="status"></p>
+        <div class="shortcuts">
+          <button data-topic="messages"><svg aria-hidden="true"><use href="#i-inbox"/></svg>未答复的询问</button>
+          <button data-topic="products"><svg aria-hidden="true"><use href="#i-package"/></svg>产品状态</button>
+          <button data-topic="performance"><svg aria-hidden="true"><use href="#i-chart-no-axes-combined"/></svg>本周成就</button>
+          <button id="draft" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-settings-2"/></svg>设置草稿</button>
+        </div>
+        <div class="entry">
+          <textarea rows="2" id="question" maxlength="300" autocomplete="off" spellcheck="false" aria-label="操作问题" placeholder="询问有关销售运营的问题"></textarea>
+          <button class="primary" id="send" aria-label="发送" title="发送" disabled><svg aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section id="ops-data" hidden aria-label="运营指标">
+      <div class="filters" aria-label="计数期" role="group">
+        <button aria-pressed="true" data-period="week">过去 7 天</button>
+        <button aria-pressed="false" data-period="month">过去 30 天</button>
+      </div>
+      <div class="empty"><svg aria-hidden="true"><use href="#i-chart-no-axes-combined"/></svg><h2>运营指标</h2><p>过去 7 天</p></div>
+    </section>
+    <section id="buyer-list" hidden aria-label="买家名单">
+      <div class="empty"><svg aria-hidden="true"><use href="#i-users-round"/></svg><h2>买家名单</h2><p>买家已联系询问</p></div>
+    </section>
+    <section id="message-node" hidden aria-label="消息流和列表">
+      <div class="filters" aria-label="查看留言" role="group">
+        <button aria-pressed="true">消息流</button>
+        <button aria-pressed="false">完整消息</button>
+        <button aria-pressed="false">未答复的</button>
+      </div>
+      <div id="flowPanel">
+        <div class="flow-controls">
+          <label>预审阶段<select id="step"><option value="">步骤选择</option></select></label>
+          <label>步骤执行条件<select id="branch"></select></label>
+        </div>
+        <p id="flowVersion" role="status"></p>
+        <div class="actions">
+          <button id="flowRestore">恢复之前的流程</button>
+          <button id="flowCancel">取消</button>
+          <button id="flowConfirm" class="primary">变更已确认</button>
+        </div>
+        <figure id="flowFigure" hidden>
+          <ol id="flowSteps" role="list" aria-label="模拟消息路径"></ol>
+          <figcaption>所有路线都需要代表性审查。没有实际的运输。</figcaption>
+        </figure>
+      </div>
+      <div class="empty"><svg aria-hidden="true"><use href="#i-inbox"/></svg><h2>没有建立消息流</h2><p>与注册节点没有连接</p></div>
+    </section>
+    <section id="product-data" hidden aria-label="产品数据">
+      <div class="empty"><svg aria-hidden="true"><use href="#i-package"/></svg><h2>产品状态</h2><p>按产品划分的曝光、点击和查询</p></div>
+    </section>
+    <section id="ads-data" hidden aria-label="广告数据">
+      <div class="empty"><svg aria-hidden="true"><use href="#i-megaphone"/></svg><h2>广告表现</h2><p>成本/转化/只读（按营销活动）</p></div>
+    </section>
+    <section id="settings" hidden aria-label="连接设置">
+      <h2><svg aria-hidden="true"><use href="#i-key-round"/></svg>连接设置</h2>
+      <p>仅供演示使用。不要输入您的实际密钥或帐户信息。</p>
+      <fieldset>
+        <legend>Alibaba</legend>
+        <label>App Key<input type="password" maxlength="64" autocomplete="off" id="appKey"></label>
+        <label>App Secret<input type="password" maxlength="64" autocomplete="off" id="appSecret"></label>
+      </fieldset>
+      <div class="actions">
+        <button id="fill">输入测试值</button>
+        <button class="primary" id="check">模拟支票</button>
+      </div>
+      <p id="notice" role="status"></p>
+      <h3>屏幕显示</h3>
+      <dl><div><dt>共同时区</dt><dd id="timezone"></dd></div></dl>
+      <h3>在此屏幕上链接到您的个人模型</h3>
+      <dl>
+        <div id="codexRow"><dt>Codex</dt><dd>未连接/不可用</dd></div>
+        <div><dt>Claude</dt><dd>未连接/不可用</dd></div>
+      </dl>
+      <p>Codex 设备登录：来自本地 CLI 的浏览器或设备代码方法。该屏幕不查询设备认证状态。</p>
+      <div id="codexBridge">
+        <h4>Codex 单题（仅适用于本设备）</h4>
+        <label for="codexQuestion">固定考试题（您只能发送这些）</label>
+        <textarea id="codexQuestion" rows="3" maxlength="2000" autocomplete="off" spellcheck="false" readonly disabled></textarea>
+        <p id="codexPreviewText"></p>
+        <div class="actions">
+          <button id="codexPreview" disabled>预览</button>
+          <button id="codexSend" class="primary" disabled>创建请求</button>
+          <button id="codexCancel" disabled>取消</button>
+        </div>
+        <p id="codexStatus" role="status"></p>
+        <pre id="codexAnswer"></pre>
+      </div>
+      <p>Claude Code：您只能通过个人设备上的 claude-local 命令询问现有订阅的问题。您不会与此屏幕共享您的对话或身份验证状态。</p>
+    </section>
+  </main>
+  <dialog id="editor" aria-labelledby="draftTitle">
+    <h2 id="draftTitle">设置草稿</h2>
+    <p id="draftSeller"></p>
+    <label>变更项目<select id="field" autofocus><option value="">选择项目</option></select></label>
+    <label>改变的价值<select id="choice" disabled></select></label>
+    <p id="preview" role="status"></p>
+    <div class="actions">
+      <button id="restore" disabled>恢复之前的设置</button>
+      <button id="cancel">取消</button>
+      <button id="confirm" class="primary" disabled>已确认</button>
+    </div>
+  </dialog>
+</body>
+</html>

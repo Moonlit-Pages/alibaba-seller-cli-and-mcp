@@ -1,0 +1,205 @@
+{
+  "schema": "alibaba-seller-bundles/1",
+  "bundles": [
+    {
+      "name": "ads",
+      "ko": "广告",
+      "when": "当查看广告资金花在哪里以及什么导致查询时（按活动、产品、关键字、设置、更改历史记录、行业比较的效果）",
+      "commands": [
+        "ads daily",
+        "ads report",
+        "ads tables",
+        "ads products",
+        "ads conversions",
+        "ads quality",
+        "ads product-inquiries",
+        "ads campaigns",
+        "bids",
+        "ads history",
+        "ads competition-keywords",
+        "ads segments",
+        "ads industry",
+        "ads industry-compare",
+        "ads product-benchmark",
+        "ads campaign-countries",
+        "ads campaign-advice",
+        "ads recommended-products",
+        "ads brand-groups",
+        "ads adgroups",
+        "ads showcase",
+        "ads brand",
+        "ads creatives"
+      ]
+    },
+    {
+      "name": "products",
+      "ko": "产品",
+      "when": "按产品 (Product Analyzer) 以及产品质量、违规和增长分数查看曝光、点击、访问和查询时",
+      "commands": [
+        "analytics products",
+        "products risk-counts",
+        "products power-score",
+        "products risk-tasks",
+        "products effect",
+        "products growth"
+      ]
+    },
+    {
+      "name": "buyers",
+      "ko": "询价/买家",
+      "when": "当查看询盘数量时，他们来自哪些国家、产品和路线，以及访问了哪些买家",
+      "commands": [
+        "inquiries list",
+        "inquiries stats",
+        "inquiries by-product",
+        "inquiries folders",
+        "analytics visitor-keywords",
+        "analytics visitor-products",
+        "analytics visitor-categories",
+        "analytics visitor-market-products",
+        "analytics visitor-groups"
+      ]
+    },
+    {
+      "name": "orders",
+      "ko": "订单/交易/资金",
+      "when": "查看订单、退款、争议、评论、物流、押金、费用、结算、发票、折扣/优惠券时",
+      "commands": [
+        "orders list",
+        "orders refunds",
+        "orders chargebacks",
+        "reviews counts",
+        "logistics orders",
+        "funds collected",
+        "funds fees",
+        "funds withdrawals",
+        "funds settlements",
+        "funds invoice-bills",
+        "funds invoice-history",
+        "promotions discounts",
+        "promotions coupons",
+        "funds balance",
+        "promotions events"
+      ]
+    },
+    {
+      "name": "store",
+      "ko": "商店诊断/评级",
+      "when": "在查看商店访问趋势、今日指标、星级评定和评级标准、认证以及 AI 知识库使用情况时",
+      "commands": [
+        "store summary",
+        "store visitors",
+        "store today",
+        "store rating",
+        "store health",
+        "store indicators",
+        "store thresholds",
+        "certifications list",
+        "certifications suggestions",
+        "knowledge metrics",
+        "store tasks",
+        "knowledge files"
+      ]
+    },
+    {
+      "name": "market",
+      "ko": "市场/关键词研究",
+      "when": "当查看哪些搜索词、国家和产品在市场上流行时，关键字搜索索引以及每个产品的推荐关键字。",
+      "commands": [
+        "keywords",
+        "keywords recommend",
+        "keywords index-detail",
+        "keywords category-top",
+        "keywords breakout",
+        "analytics market-keywords",
+        "analytics market-countries",
+        "analytics market-summary",
+        "analytics market-trend",
+        "analytics seller-benchmark",
+        "analytics market-products"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "command": "ads competition-regions",
+      "reason": "API无屏幕使用，isp.internal-error（1001）用于直接浏览器调用"
+    },
+    {
+      "command": "inquiries fields",
+      "reason": "用于诊断目的：仅输出响应键名称，不输出操作数据"
+    },
+    {
+      "command": "ads conversion-fields",
+      "reason": "用于诊断目的：仅输出响应键名称，不输出操作数据"
+    },
+    {
+      "command": "coverage",
+      "reason": "与捆绑清单重叠（rc、行数、每个命令的错误）"
+    },
+    {
+      "command": "ads analyze",
+      "reason": "分析输出与组合重叠（组合表）"
+    },
+    {
+      "command": "store trends",
+      "reason": "商店摘要等指标的服务器默认时间段（选择每日时间段）- 冗余"
+    },
+    {
+      "command": "store country-rules",
+      "reason": "评级政策声明（特定国家/地区的规则）——不是账户数据"
+    },
+    {
+      "command": "store benefits",
+      "reason": "按级别划分的福利信息——而非账户数据"
+    },
+    {
+      "command": "ads campaign-type-count",
+      "reason": "广告活动列表中的计数数量 - 重复项"
+    },
+    {
+      "command": "ads premium-industry",
+      "reason": "广告 recommended-products 对相同 20 个产品行业的计数 — 重复"
+    },
+    {
+      "command": "ads guaranteed-performance",
+      "reason": "性能保证产品订阅条款和条件（商业用途）——并非运营判断数据"
+    },
+    {
+      "command": "ads brand-accounts",
+      "reason": "屏幕过滤器列表元"
+    },
+    {
+      "command": "ads brand-report-categories",
+      "reason": "屏幕过滤器类别元"
+    },
+    {
+      "command": "ads product-groups",
+      "reason": "Product Group Tree (Settings Meta)"
+    },
+    {
+      "command": "analytics visitor-pinned-groups",
+      "reason": "Screen top fixed group UI settings"
+    },
+    {
+      "command": "analytics market-categories",
+      "reason": "类别路径元（市场命令内部自动绑定）"
+    },
+    {
+      "command": "rfq saved-searches",
+      "reason": "RFQ storage search conditions (settings) — RFQ not its own data"
+    },
+    {
+      "command": "knowledge storage",
+      "reason": "知识库存储容量（设置/限制）——非操作判断数据"
+    },
+    {
+      "command": "content status",
+      "reason": "是否开启内容通道（设置）"
+    },
+    {
+      "command": "weekly",
+      "reason": "最终聚合命令验证四个现有源转储并将它们组合成一行 - 不在捆绑包内递归执行"
+    }
+  ]
+}

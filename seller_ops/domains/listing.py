@@ -1,0 +1,35 @@
+"""Lightweight, customer-supplied Alibaba product listing operations."""
+
+from ._tools import tool
+
+TOOLS = [
+    tool("connect", "listing_connect", "Alibaba OpenAPI app and OAuth connection", ("app_key", "app_secret", "redirect_uri")),
+    tool("status", "listing_status", "Check OAuth and a lightweight photobank call", read_only=True),
+    tool("schema", "listing_schema", "Describe a category's publish schema, fields and options", ("category_id",), read_only=True),
+    tool("brief_preview", "listing_brief_preview", "Validate a brief against the category schema and preview its filled XML", ("brief",), read_only=True),
+    tool("brief_draft", "listing_brief_draft", "Create a DRAFT product from a validated brief; preview unless confirm:true, never live", ("brief",), optional_confirm=True),
+    tool("render_draft", "listing_render_draft", "Read a draft's saved schema values back for verification", ("product_id", "category_id"), read_only=True),
+    tool("detail_render", "listing_detail_render", "Validate or render deterministic Pillow detail images locally (confirm:true writes JPEGs; no network)", optional=("spec", "spec_file", "out_dir", "cjk"), optional_confirm=True),
+    tool("main_images", "listing_main_images", "Validate or make deterministic main images from local photos (confirm:true writes files; no network)", optional=("assets", "assets_file", "out_dir"), optional_confirm=True),
+    tool("copy_generate", "listing_copy_generate", "Generate AI product copy or detail spec using configured OpenAI-compatible endpoint; requires confirm:true and fact review", ("payload",), optional=("kind",), optional_confirm=True),
+    tool("category_attributes", "listing_category_attributes", "Read system category attributes and allowed option values", ("category_id",), read_only=True),
+    tool("category_level_attributes", "listing_category_level_attributes", "Read hierarchical child attributes (API-specific selector params)", ("category_id",), optional=("params",), read_only=True),
+    tool("product_groups", "listing_product_groups", "List top-level product groups or inspect one group tree node", optional=("group_id",), read_only=True),
+    tool("video_query", "listing_video_query", "List the seller's videos", optional=("current_page", "page_size"), read_only=True),
+    tool("video_relations", "listing_video_relations", "List product ids related to one video (main or detail relation type)", ("video_id",), optional=("relation_type",), read_only=True),
+    tool("product_id_transform", "listing_product_id_transform", "Encrypt numeric product ids or decrypt secret ids", ("ids",), optional=("action", "language"), read_only=True),
+    tool("product_schema_render", "listing_product_schema_render", "Read a live product's saved schema values without changing it", ("product_id", "category_id"), optional=("language",), read_only=True),
+    tool("shipping", "listing_shipping", "Select an existing EMS shipping template"),
+    tool("init", "listing_init", "Create listing inbox folders and database"),
+    tool("validate", "listing_validate", "Validate customer product data against category schema", ("product_key",)),
+    tool("upload", "listing_upload", "Preview without network when confirm is omitted/false, or publish one validated product", ("product_key",), optional_confirm=True),
+    tool("list", "listing_list", "List local listing records", read_only=True),
+    tool("get", "listing_get", "Get one local listing record", ("product_key",), True),
+    tool("keywords_import", "listing_keywords_import", "Import measured keyword data", ("file",)),
+    tool("keywords_list", "listing_keywords_list", "List local measured keywords", read_only=True),
+    tool("import", "listing_import", "Validate without network when confirm is omitted/false, or apply the seller product workbook", ("file",), optional_confirm=True),
+    tool("plan", "listing_plan", "Build draft keyword-diversified listing combinations"),
+    tool("approve", "listing_approve", "Approve a draft combination", ("combo",)),
+    tool("run", "listing_run", "Preview without network when confirm is omitted/false, or run the fair parallel publish queue", optional_confirm=True),
+    tool("reconcile", "listing_reconcile", "Preview with one read-only product-list request when confirm is omitted/false, or apply an unverified-publish decision", ("combo",), optional_confirm=True),
+]
